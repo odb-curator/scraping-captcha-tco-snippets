@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Парсинг API, обход Cloudflare/SmartCaptcha и TCO в USD (2026 · 30 гайдов Python)</title>
+<meta name="description" content="30 русскоязычных гайдов по парсингу Instagram, TikTok, YouTube, Telegram, Ozon, Wildberries, Amazon и Google Maps на Python, плюс шпаргалка на Rentry.co и открытые скрипты." />
+<link rel="canonical" href="https://odb-curator.github.io/scraping-captcha-tco-snippets/ru.html" />
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, Arial, sans-serif; background:#0b1120; color:#e2e8f0; margin:0; padding:32px 20px; line-height:1.65; }
+  .wrap { max-width:1040px; margin:0 auto; }
+  h1 { color:#f8fafc; font-size:1.9rem; margin-bottom:10px; }
+  h2 { color:#34d399; margin-top:2rem; border-bottom:1px solid #334155; padding-bottom:8px; }
+  a { color:#60a5fa; text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin:18px 0 26px; }
+  .card { background:#111c33; border:1px solid #1e293b; border-radius:10px; padding:14px 16px; }
+  .card b { display:block; color:#f8fafc; margin-bottom:6px; font-size:0.98rem; }
+  .covers { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:18px 0; }
+  .covers img { width:100%; border-radius:8px; border:1px solid #1e293b; display:block; }
+  ul { padding-left:20px; }
+  li { margin:8px 0; }
+  .tag { font-size:0.75rem; color:#94a3b8; background:#1e293b; padding:1px 6px; border-radius:4px; margin-left:6px; }
+  .rtl { direction:rtl; text-align:right; }
+  .rtl ul { padding-left:0; padding-right:20px; }
+  .rtl .tag { margin-left:0; margin-right:6px; }
+  footer { margin-top:3rem; padding-top:16px; border-top:1px solid #1e293b; color:#94a3b8; font-size:0.88rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Парсинг API, антибот и TCO на Python в 2026 (30 гайдов)</h1>
+  <p>Навигация: <a href="https://odb-curator.github.io/scraping-captcha-tco-snippets/">Общий портал (60 гайдов)</a> · <a href="https://rentry.co/ru-scraping-api-2026" target="_blank" rel="noopener">Инженерная шпаргалка на Rentry.co</a> · <a href="https://github.com/odb-curator/scraping-captcha-tco-snippets" target="_blank" rel="noopener">Скрипты на GitHub</a> · <a href="https://odb-curator.github.io/scraping-captcha-tco-snippets/fa.html">نسخه فارسی</a></p>
+  <p>Живой тест JSON без регистрации: <a href="https://t.me/SocialJsonBot?start=c2-ru-ghpages-b6" target="_blank" rel="noopener">@SocialJsonBot</a> · Каталог 121 платформы от $0.56/1k без KYC: <a href="https://everyinfra.com/ru?ref=c2-ru-ghpages-b6&amp;utm_source=ghpages&amp;utm_medium=ru_hub&amp;utm_campaign=c2-ru-b6" target="_blank" rel="noopener">everyinfra.com/ru</a>.</p>
+  <h2>Полный список 30 русскоязычных разборов</h2>
+  <ul>
+      <li><a href="https://telegra.ph/Pochemu-padaet-parsing-marketplejsov-i-zashchishchyonnyh-sajtov-v-2026-razbor-TLS-otpechatka-HTTP-403498-curl-cffi-i-Turnstile-n-12-17" target="_blank" rel="noopener">Почему падает парсинг маркетплейсов и защищённых сайтов в 2026: разбор TLS-отпечатка, HTTP 403/498, curl_cffi и Turnstile на Python</a> <span class="tag">c2-ru-a-b1</span></li>
+      <li><a href="https://telegra.ph/Sravnenie-5-API-dlya-parsinga-TikTok-Instagram-i-marketplejsov-v-2026-realnye-ceny-v-USD-zaderzhka-KYC-i-sposoby-oplaty-iz-RF-12-17" target="_blank" rel="noopener">Сравнение 5 API для парсинга Инстаграм, TikTok и цен конкурентов в 2026: тарифы в USD, KYC и оплата зарубежных сервисов из РФ</a> <span class="tag">c2-ru-b-b1</span></li>
+      <li><a href="https://telegra.ph/Otkrytyj-Python-skript-dlya-monitoringa-Telegram-kanalov-i-cen-na-1688AliExpress-bez-yuzerbotov-i-banov-akkaunta-12-17" target="_blank" rel="noopener">Открытый парсер Телеграм-каналов и цен конкурентов на 1688/AliExpress на Python без юзерботов и банов аккаунта</a> <span class="tag">c2-ru-c-b1</span></li>
+      <li><a href="https://telegra.ph/Zamer-5-SearchSERP-i-CAPTCHA-API-v-2026-SerpApi-vs-Bright-Data-SERP-vs-Oxylabs-vs-Firecrawl-vs-EveryInfra--cena-za-1000-i-oplata-12-17" target="_blank" rel="noopener">Замер 5 Search/SERP и CAPTCHA API в 2026: SerpApi vs Bright Data SERP vs Oxylabs vs Firecrawl vs EveryInfra — цена за 1000 и оплата в USDT</a> <span class="tag">c2-ru-d-b1</span></li>
+      <li><a href="https://telegra.ph/CHto-takoe-zashchita-F5-TSPD-i-YAndeks-SmartCaptcha-v-2026-razbor-TS-kuk-DataDome-i-obhod-na-Python-bez-brauzera-12-17" target="_blank" rel="noopener">Что такое защита F5 TSPD и Яндекс SmartCaptcha в 2026: разбор TS*-кук, DataDome и обход на Python без браузера</a> <span class="tag">c2-ru-a1-b2</span></li>
+      <li><a href="https://telegra.ph/Parser-Ozon-Ozon-i-VB-Wildberries-v-2026-na-Python-razbor-FetchXHR-antibota-498-i-sravnenie-zakupki-s-1688-i-AliExpress-12-17" target="_blank" rel="noopener">Парсер Озон (Ozon) и ВБ (Wildberries) в 2026 на Python: разбор Fetch/XHR, антибота 498 и сравнение закупки с 1688 и AliExpress</a> <span class="tag">c2-ru-a2-b2</span></li>
+      <li><a href="https://telegra.ph/Scraper-API-v-2026-chestnyj-zamer-5-servisov-Bright-Data-vs-Oxylabs-vs-Apify-vs-ScrapingBee-vs-EveryInfra-i-oplata-zarubezhnyh-s-12-17" target="_blank" rel="noopener">Scraper API в 2026: честный замер 5 сервисов (Bright Data vs Oxylabs vs ScrapingBee vs EveryInfra) и оплата зарубежных сервисов без KYC</a> <span class="tag">c2-ru-b1-b2</span></li>
+      <li><a href="https://telegra.ph/EveryInfra-otzyvy-i-tehnicheskij-audit-v-2026-zhivaya-telemetriya-zaderzhek-p50p95-dostupnost-121-platformy-i-besplatnyj-test-v--12-17" target="_blank" rel="noopener">EveryInfra отзывы и технический аудит в 2026: живая телеметрия задержек p50/p95, доступность 121 платформы и бесплатный тест в Telegram</a> <span class="tag">c2-ru-b2-b2</span></li>
+      <li><a href="https://telegra.ph/Parsing-VK-VK-i-Telegram-kanalov-na-Python-v-2026-pochemu-rezhut-tokeny-VK-API-i-gotovyj-skript-sbora-postov-i-video-12-17" target="_blank" rel="noopener">Парсинг ВК (VK) и Телеграм-каналов на Python в 2026: почему режут токены VK API и готовый скрипт сбора постов и видео</a> <span class="tag">c2-ru-c1-b2</span></li>
+      <li><a href="https://telegra.ph/Parsing-Avito-Cian-i-nedvizhimosti-v-2026-na-Python-obhod-IP-blokirovok-429403-reshenie-kapch-i-monitoring-vitrin-cherez-OLXReal-12-17" target="_blank" rel="noopener">Парсинг Авито, Циан и недвижимости в 2026 на Python: обход IP-блокировок 429/403, решение капч и мониторинг витрин через OLX/Realtor API</a> <span class="tag">c2-ru-c2-b2</span></li>
+      <li><a href="https://telegra.ph/Yandex-Search-API-AliExpress-API-i-parser-kommentariev-YouTube-na-Python-v-2026-edinyj-stek-i-ochistka-dannyh-cherez-besplatnyj--12-17" target="_blank" rel="noopener">Yandex Search API, AliExpress API и парсер комментариев YouTube на Python в 2026: единый стек и очистка данных через бесплатный LLM API</a> <span class="tag">c2-ru-d1-b2</span></li>
+      <li><a href="https://telegra.ph/Karta-parsinga-obhoda-kapch-i-Remote-MCP-Server-v-2026-na-russkom-gid-po-121-platforme-ot-0561k-besplatnyj-LLM-shlyuz-i-zhivoj-t-12-17" target="_blank" rel="noopener">Карта парсинга, обхода капч и Remote MCP Server в 2026 на русском: гид по 121 платформе от $0.56/1k, бесплатный LLM-шлюз и живой тест JSON</a> <span class="tag">c2-ru-d2-b2</span></li>
+      <li><a href="https://telegra.ph/Oshibka-429-Too-Many-Requests-i-403-pri-parsinge-na-Python-Retry-After-s-jitter-rezidentskie-proksi-i-raschyot-TCO-v-2026-12-17" target="_blank" rel="noopener">Ошибка 429 Too Many Requests и 403 при парсинге на Python: Retry-After с jitter, резидентские прокси и расчёт TCO в 2026</a> <span class="tag">c2-ru-a3-b3</span></li>
+      <li><a href="https://telegra.ph/Playwright-i-Selenium-na-Python-v-2026-vs-DataDome-i-JA3-Fingerprint-pochemu-padayut-headless-brauzery-i-chem-ih-zamenit-bez-lis-12-17" target="_blank" rel="noopener">Playwright и Selenium на Python в 2026 vs DataDome и JA3 Fingerprint: почему падают headless-браузеры и чем их заменить без лишней RAM</a> <span class="tag">c2-ru-a4-b3</span></li>
+      <li><a href="https://telegra.ph/LinkedIn-API-X-Twitter-API-i-Reddit-API-na-Python-v-2026-oficialnye-limity-200mes-vs-parsing-ot-0561k-bez-KYC-12-17" target="_blank" rel="noopener">LinkedIn API, X (Twitter) API и Reddit API на Python в 2026: официальные лимиты ($200+/мес) vs парсинг от $0.56/1k без KYC</a> <span class="tag">c2-ru-b3-b3</span></li>
+      <li><a href="https://telegra.ph/SMTP-API-i-parsing-Amazon-API-v-2026-na-Python-edinyj-balans-v-USDT-0561k-pisem-i-1391k-kartochek-12-17" target="_blank" rel="noopener">SMTP API и парсинг Amazon API в 2026 на Python: единый баланс в USDT ($0.56/1k писем и $1.39/1k карточек)</a> <span class="tag">c2-ru-b4-b3</span></li>
+      <li><a href="https://telegra.ph/RAG-pajplajn-na-Python-bez-gallyucinacij-i-dorogih-podpisok-v-2026-zhivoj-veb-poisk-antifejk-proverka-crosscheck-i-besplatnyj-LL-12-17" target="_blank" rel="noopener">RAG-пайплайн на Python без галлюцинаций и дорогих подписок в 2026: живой веб-поиск, антифейк-проверка crosscheck и бесплатный LLM-шлюз</a> <span class="tag">c2-ru-c3-b3</span></li>
+      <li><a href="https://telegra.ph/Parsing-marketplejsov-1688-Taobao-AliExpress-i-Amazon-v-edinyj-JSON-na-Python-bez-kitajskoj-SIM-i-akkauntov-2026-12-17" target="_blank" rel="noopener">Парсинг маркетплейсов 1688, Taobao, AliExpress и Amazon в единый JSON на Python (без китайской SIM и аккаунтов, 2026)</a> <span class="tag">c2-ru-d3-b3</span></li>
+      <li><a href="https://telegra.ph/Parsing-YAndeks-Dzen-YAndeks-Otzyvov-i-sajtov-za-SmartCaptcha-na-Python-2026-FetchXHR-RSS-i-realnyj-chek-v-USD-12-17" target="_blank" rel="noopener">Парсинг Яндекс Дзен, Яндекс Отзывов и сайтов за SmartCaptcha на Python (2026): Fetch/XHR, RSS и реальный чек в USD</a> <span class="tag">c2-ru-a5-b4</span></li>
+      <li><a href="https://telegra.ph/Google-Maps-API-i-parser-otzyvov-na-Python-v-2026-limit-5-otzyvov-Places-API-vs-1391k-bez-karty-12-17" target="_blank" rel="noopener">Google Maps API и парсер отзывов на Python в 2026: лимит 5 отзывов Places API vs $1.39/1k без карты</a> <span class="tag">c2-ru-a6-b4</span></li>
+      <li><a href="https://telegra.ph/Parsing-cen-i-lidov-v-1C-i-amoCRM-cherez-Python-i-n8n-v-2026-rabochij-webhook-pajplajn-bez-podpisok-12-17" target="_blank" rel="noopener">Парсинг цен и лидов в 1C и amoCRM через Python и n8n в 2026: рабочий webhook-пайплайн без подписок</a> <span class="tag">c2-ru-b5-b4</span></li>
+      <li><a href="https://telegra.ph/Threads-API-0561k-i-Pinterest-API-1391k-na-Python-v-2026-sbor-trendov-bez-Meta-App-Review-12-17" target="_blank" rel="noopener">Threads API ($0.56/1k) и Pinterest API ($1.39/1k) на Python в 2026: сбор трендов без Meta App Review</a> <span class="tag">c2-ru-b6-b4</span></li>
+      <li><a href="https://telegra.ph/Subtitry-YouTube-i-TikTok-na-Python-0561k--konspekty-v-Telegram-bote-bez-Whisper-GPU-v-2026-12-17" target="_blank" rel="noopener">Субтитры YouTube и TikTok на Python ($0.56/1k) + конспекты в Telegram-боте без Whisper GPU в 2026</a> <span class="tag">c2-ru-c4-b4</span></li>
+      <li><a href="https://telegra.ph/Monitoring-cen-konkurentov-Ozon-Wildberries-YAndeks-Market-i-1688-v-2026-chestnaya-arhitektura-na-Python-12-17" target="_blank" rel="noopener">Мониторинг цен конкурентов (Ozon, Wildberries, Яндекс Маркет и 1688) в 2026: честная архитектура на Python</a> <span class="tag">c2-ru-d4-b4</span></li>
+      <li><a href="https://telegra.ph/Gemini-API-368K-i-OpenAI-API-246K-v-Rossii-v-2026-OpenAI-sovmestimyj-shlyuz-bez-zarubezhnoj-karty--parsing-121-platformy-12-18" target="_blank" rel="noopener">Gemini API (368K) и OpenAI API (246K) в России в 2026: OpenAI-совместимый шлюз без зарубежной карты + парсинг 121 платформы</a> <span class="tag">c2-ru-a7-b5</span></li>
+      <li><a href="https://telegra.ph/Cloudflare-Bypass-na-Python-i-antidetekt-brauzery-v-2026-kogda-ferma-profilej-obhoditsya-v-6-raz-dorozhe-API-12-18" target="_blank" rel="noopener">Cloudflare Bypass на Python и антидетект-браузеры в 2026: когда ферма профилей обходится в 6 раз дороже API</a> <span class="tag">c2-ru-a8-b5</span></li>
+      <li><a href="https://telegra.ph/Instagram-API-Python-i-TikTok-API-Python-v-2026-vygruzka-postov-kommentariev-i-Reels-ot-0561k-bez-Graph-API-12-18" target="_blank" rel="noopener">Instagram API Python и TikTok API Python в 2026: выгрузка постов, комментариев и Reels от $0.56/1k без Graph API</a> <span class="tag">c2-ru-b7-b5</span></li>
+      <li><a href="https://telegra.ph/Facebook-API-0561k-i-Discord-API-1391k-na-Python-v-2026-sbor-publichnyh-stranic-i-serverov-bez-Meta-App-Review-12-18" target="_blank" rel="noopener">Facebook API ($0.56/1k) и Discord API ($1.39/1k) на Python в 2026: сбор публичных страниц и серверов без Meta App Review</a> <span class="tag">c2-ru-b8-b5</span></li>
+      <li><a href="https://telegra.ph/YouTube-API-Python-i-Telegram-API-Python-v-2026-limit-10-000-kvot-YouTube-Data-API-v3-vs-0561k-bez-yuzerbotov-12-18" target="_blank" rel="noopener">YouTube API Python и Telegram API Python в 2026: лимит 10 000 квот YouTube Data API v3 vs $0.56/1k без юзерботов</a> <span class="tag">c2-ru-c5-b5</span></li>
+      <li><a href="https://telegra.ph/Parser-cen-Shopify-Google-Shopping-0791k-eBay-0961k-Etsy-i-Walmart-1391k-na-Python-v-2026-12-18" target="_blank" rel="noopener">Парсер цен Shopify, Google Shopping ($0.79/1k), eBay ($0.96/1k), Etsy и Walmart ($1.39/1k) на Python в 2026</a> <span class="tag">c2-ru-d5-b5</span></li>
+  </ul>
+</div>
+</body>
+</html>
