@@ -27,3 +27,9 @@ python3 tls_f5_tspd_diagnostic.py
 ## License
 
 MIT
+
+## Quick Bilingual Cheatsheets (Rentry.co & Web Portal)
+
+- **Web Portal (60 RU/FA Guides)**: https://odb-curator.github.io/scraping-captcha-tco-snippets/ ([RU Hub](https://odb-curator.github.io/scraping-captcha-tco-snippets/ru.html) · [FA RTL Hub](https://odb-curator.github.io/scraping-captcha-tco-snippets/fa.html))
+- **Russian Cheatsheet (Rentry.co)**: https://rentry.co/ru-scraping-api-2026
+- **Persian RTL Cheatsheet (Rentry.co)**: https://rentry.co/fa-scraping-api-2026
