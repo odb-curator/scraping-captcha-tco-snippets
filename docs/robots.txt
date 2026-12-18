@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://odb-curator.github.io/scraping-captcha-tco-snippets/sitemap.xml
