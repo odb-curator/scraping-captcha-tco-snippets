@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Firecrawl 410 Gone &amp; SerpApi Outage Migration Guide (RU · FA · JA · KO · 2026)</title>
+<meta name="description" content="Engineering migration playbook for Firecrawl v1 HTTP 410 Gone, SerpApi timeouts, YouTube transcripts ($0.56/1K), and cross-border e-commerce APIs across 138 platforms and 1,134 JSON endpoints.">
+<meta property="og:title" content="Firecrawl 410 Gone &amp; SerpApi Migration (RU · FA · JA · KO)">
+<meta property="og:image" content="https://raw.githubusercontent.com/odb-curator/scraping-captcha-tco-snippets/main/assets/covers_v1_light/c2_v1_firecrawl_410_ru_1200x630.jpg">
+<style>
+  :root { --paper:#faf9f7; --surface:#ffffff; --ink:#141414; --muted:#52504b; --accent:#ff5a36; --mint:#3ddc97; --sun:#ffd60a; --border:#e5e2dc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:960px; margin:0 auto; padding:28px 20px 64px; }
+  .top-nav { display:flex; flex-wrap:wrap; gap:10px; font-size:14px; margin-bottom:22px; }
+  .top-nav a { text-decoration:none; color:var(--ink); background:var(--surface); border:1.5px solid var(--ink); padding:5px 12px; border-radius:6px; font-weight:600; }
+  .hero { background:var(--surface); border:2px solid var(--ink); border-radius:14px; overflow:hidden; margin-bottom:28px; box-shadow:6px 6px 0 var(--ink); }
+  .hero img { width:100%; height:auto; display:block; border-bottom:2px solid var(--ink); }
+  .hero-body { padding:22px 24px; }
+  .kicker { display:inline-block; background:var(--ink); color:var(--sun); font-size:12px; font-weight:700; letter-spacing:.06em; padding:4px 10px; border-radius:4px; text-transform:uppercase; }
+  h1 { margin:12px 0 8px; font-size:28px; line-height:1.25; }
+  .cta-row { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+  .btn { display:inline-block; text-decoration:none; font-weight:700; padding:10px 18px; border-radius:8px; border:2px solid var(--ink); }
+  .btn-primary { background:var(--mint); color:var(--ink); }
+  .btn-secondary { background:var(--sun); color:var(--ink); }
+  section { background:var(--surface); border:1.5px solid var(--border); border-radius:12px; padding:22px 24px; margin-bottom:22px; }
+  section.rtl { direction:rtl; text-align:right; font-family:Vazirmatn,Tahoma,Inter,sans-serif; }
+  h2 { margin-top:0; font-size:21px; border-bottom:2px solid var(--sun); padding-bottom:6px; display:inline-block; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; font-size:14px; }
+  th,td { border:1px solid var(--border); padding:9px 11px; text-align:left; }
+  .rtl th, .rtl td { text-align:right; }
+  th { background:#f3f0ea; font-weight:700; }
+  pre { background:#f4f2ed; border:1px solid var(--border); border-radius:8px; padding:14px; overflow-x:auto; font-size:13px; direction:ltr; text-align:left; }
+  .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-top:14px; }
+  .grid-2 img { width:100%; border-radius:10px; border:1.5px solid var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top-nav">
+    <a href="./index.html">← All 104 Guides</a>
+    <a href="./ru.html">Русский</a>
+    <a href="./fa.html">فارسی</a>
+    <a href="./chatgpt-marketing-voc.html">Marketing VoC</a>
+    <a href="#ru">RU · Firecrawl 410</a>
+    <a href="#fa">FA · مهاجرت 410</a>
+    <a href="#ja">JA · 移行ガイド</a>
+    <a href="#ko">KO · 마이그레이션</a>
+  </nav>
+
+  <header class="hero">
+    <img src="https://raw.githubusercontent.com/odb-curator/scraping-captcha-tco-snippets/main/assets/covers_v1_light/c2_v1_firecrawl_410_ru_1200x630.jpg" alt="Firecrawl 410 Gone and SerpApi migration benchmark — 138 platforms and 1,134 endpoints">
+    <div class="hero-body">
+      <span class="kicker">2026-12-21 LIVE BENCHMARK · 138 PLATFORMS · 1,134 ENDPOINTS</span>
+      <h1>Firecrawl v1 <code>410 Gone</code> &amp; SerpApi Outage Fallback Playbook (RU · FA · JA · KO)</h1>
+      <p>Direct pay-as-you-go USD pricing across <strong>138 live platforms and 1,134 structured JSON endpoints</strong> (plus hosted MCP <code>https://api.everyinfra.com/mcp/all</code>). No monthly seat lock-in, per-API-key USD spend caps, Card or USDT balance.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://everyinfra.com/app?ref=c2-gh-fc410-b1">Open Console &amp; Get API Key →</a>
+        <a class="btn btn-secondary" href="https://everyinfra.com/en/alternatives/firecrawl?ref=c2-gh-fc410-b1">Firecrawl Comparison</a>
+        <a class="btn btn-secondary" href="https://everyinfra.com/en/alternatives/serpapi?ref=c2-gh-fc410-b1">SerpApi Comparison</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="ru">
+    <h2>🇷🇺 Русский: HTTP 410 Gone в Firecrawl v1 и сбои SerpApi — быстрый fallback на Python</h2>
+    <p>Когда устаревшие эндпоинты <code>/v1/scrape</code> возвращают <code>410 Gone</code> или прилетает лимит по ежемесячной подписке <code>$49–$75/мес</code>, RAG-пайплайн и парсинг маркетплейсов встают. Ниже — прямое сравнение в <strong>USD за 1 000 успешных запросов</strong> без сгораемой подписки:</p>
+    <table>
+      <thead><tr><th>Задача</th><th>Единый REST + MCP (EveryInfra)</th><th>Помесячные провайдеры</th></tr></thead>
+      <tbody>
+        <tr><td>Веб-поиск / SERP &amp; чтение страниц (<code>/api/v1/search/tools</code>)</td><td><strong>$0.69 / 1K</strong> (17 search/AI SEO платформ)</td><td>$50–$75 / мес минимум</td></tr>
+        <tr><td>Субтитры YouTube / TikTok / Douyin / LinkedIn</td><td><strong>$0.56 / 1K</strong> (ASR длинных без субтитров: $2.50 / 1K мин)</td><td>$19–$49 / мес + прокси</td></tr>
+        <tr><td>Кросс-бордер e-commerce: 1688 / RedNote / AliExpress / Amazon</td><td><strong>$1.39 – $5.56 / 1K</strong> (138 платформ, 1 134 эндпоинта)</td><td>Отдельные акторы + лимиты</td></tr>
+        <tr><td>Оплата и контроль бюджета</td><td>Pay-as-you-go в USD (карта / USDT), лимит USD на каждый ключ</td><td>Привязка карты + автосписание</td></tr>
+      </tbody>
+    </table>
+<pre><code>import os, httpx
+
+KEY = os.environ["EVERYINFRA_API_KEY"]
+r = httpx.post(
+    "https://api.everyinfra.com/api/v1/search/tools",
+    headers={"Authorization": f"Bearer {KEY}"},
+    json={"tool": "read", "url": "https://example.com/pricing"},
+    timeout=25.0,
+)
+r.raise_for_status()
+print(r.json())</code></pre>
+    <p><strong>Запуск за 60 секунд:</strong> <a href="https://everyinfra.com/app?ref=c2-ru-fc410-b1">Консоль EveryInfra (/app)</a> · <a href="https://everyinfra.com/ru/blog/apify-vs-firecrawl?ref=c2-ru-fc410-b1">Подробный разбор Firecrawl</a> · <a href="https://t.me/SocialJsonBot?start=c2-ru-fc410-b1">Тест JSON в @SocialJsonBot</a></p>
+  </section>
+
+  <section id="fa" class="rtl">
+    <h2>🇮🇷 فارسی: رفع خطای 410 Gone در Firecrawl و جایگزین SerpApi بدون نیاز به کارت ارزی</h2>
+    <p>اگر پایپ‌لاین هوش مصنوعی یا ربات تلگرام شما با خطای <code>HTTP 410 Gone</code> در Firecrawl یا محدودیت اشتراک ماهانه SerpApi متوقف شده، می‌توانید بدون خرید اشتراک ماهانه و بدون نیاز به کارت اعتباری بین‌المللی (با شارژ <strong>USDT</strong>) به <strong>۱۳۸ پلتفرم و ۱,۱۳۴ اندپوینت JSON</strong> متصل شوید:</p>
+    <table>
+      <thead><tr><th>کاربرد</th><th>قیمت مصرفی دلار (EveryInfra)</th><th>مزیت فنی</th></tr></thead>
+      <tbody>
+        <tr><td>جستجوی زنده وب و خواندن صفحه (جایگزین Firecrawl / SerpApi)</td><td><strong>$0.69 / 1K</strong></td><td>خروجی تمیز Markdown/JSON + سرور MCP</td></tr>
+        <tr><td>زیرنویس یوتیوب، تیک‌تاک، دویین و لینکدین</td><td><strong>$0.56 / 1K</strong></td><td>ابزار تست رایگان بدون ثبت‌نام + ASR دقیقه‌ای $2.50/1K min</td></tr>
+        <tr><td>داده فروشگاهی آمازون، علی‌اکسپرس، ۱۶۸۸ و رد‌نوت</td><td><strong>$1.39 – $5.56 / 1K</strong></td><td>سقف مصرف دلاری روی هر کلید API</td></tr>
+      </tbody>
+    </table>
+    <p><strong>شروع سریع:</strong> <a href="https://everyinfra.com/app?ref=c2-fa-fc410-b1">دریافت کلید API در everyinfra.com/app</a> · <a href="https://everyinfra.com/en/free-tools/youtube-transcript?ref=c2-fa-fc410-b1">ابزار رایگان زیرنویس یوتیوب</a> · <a href="https://t.me/everyinfra_fa">کانال فارسی @everyinfra_fa</a> · <a href="https://t.me/SocialJsonBot?start=c2-fa-fc410-b1">تست زنده @SocialJsonBot</a></p>
+  </section>
+
+  <section id="ja">
+    <h2>🇯🇵 日本語: Firecrawl 410 Gone・SerpApi 障害時の従量課金フォールバック (138プラットフォーム / 1,134エンドポイント)</h2>
+    <p>月額固定費（$49〜$75/月）や Firecrawl v1 の <code>410 Gone</code> によるバッチ停止を回避し、<strong>Web検索・ページ抽出 $0.69/1K</strong>、<strong>YouTube/TikTok字幕 $0.56/1K</strong>、<strong>Xiaohongshu（小紅書）$5.56/1K</strong> を単一 API キー + ホスト型 MCP（<code>https://api.everyinfra.com/mcp/all</code>）で統一運用できます。</p>
+    <p><a href="https://everyinfra.com/app?ref=c2-ja-fc410-b1">今すぐコンソールで試す (/app)</a> · <a href="https://everyinfra.com/ja/blog/apify-vs-firecrawl?ref=c2-ja-fc410-b1">日本語比較ガイド</a> · <a href="https://everyinfra.com/en/youtube-api?ref=c2-ja-fc410-b1">YouTube Transcript API</a></p>
+  </section>
+
+  <section id="ko">
+    <h2>🇰🇷 한국어: Firecrawl 410 Gone · SerpApi 장애 대응 &amp; 크로스보더 이커머스/유튜브 자막 통합 API</h2>
+    <p>월 구독료 없이 <strong>138개 플랫폼 · 1,134개 JSON 엔드포인트</strong>를 USD 종량제로 호출합니다. 웹 검색·리더 <strong>$0.69/1K</strong>, YouTube/TikTok 자막 <strong>$0.56/1K</strong>, 샤오홍슈(RedNote) <strong>$5.56/1K</strong>, API 키별 USD 지출 한도 설정 지원.</p>
+    <p><a href="https://everyinfra.com/app?ref=c2-ko-fc410-b1">EveryInfra 콘솔 바로가기 (/app)</a> · <a href="https://everyinfra.com/ko/blog/apify-vs-firecrawl?ref=c2-ko-fc410-b1">한국어 Firecrawl 비교</a></p>
+  </section>
+
+  <section>
+    <h2>Editorial Visual Benchmarks (V1 Light System)</h2>
+    <div class="grid-2">
+      <img src="https://raw.githubusercontent.com/odb-curator/scraping-captcha-tco-snippets/main/assets/covers_v1_light/c2_v1_ecom_transcript_1200x630.jpg" alt="YouTube, 1688 and RedNote API — 138 platforms and 1,134 endpoints">
+      <img src="https://raw.githubusercontent.com/odb-curator/scraping-captcha-tco-snippets/main/assets/covers_v1_light/c2_v1_usd_tco_compare_1200x630.jpg" alt="Pay-as-you-go USD TCO benchmark across 138 platforms">
+    </div>
+  </section>
+</div>
+</body>
+</html>
