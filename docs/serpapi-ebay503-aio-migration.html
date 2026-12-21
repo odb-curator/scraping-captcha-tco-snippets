@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SerpApi eBay 503 &amp; Google AI Overview 48h Outage Migration Guide (RU · FA · JA · KO · 2026)</title>
+<meta name="description" content="Production fallback guide for SerpApi eBay HTTP 503, 48-hour Google AI Overview parser outages, and YouTube Transcript extraction across 138 platforms and 1,142 JSON endpoints.">
+<meta property="og:title" content="SerpApi eBay 503 &amp; Google AI Overview Fallback (138 Platforms / 1,142 Endpoints)">
+<meta property="og:image" content="https://raw.githubusercontent.com/odb-curator/scraping-captcha-tco-snippets/main/assets/covers_v1_light/c2_v1_serpapi_ebay503_aio_1200x630.jpg">
+<style>
+  :root { --paper:#faf9f7; --surface:#ffffff; --ink:#141414; --muted:#52504b; --mint:#3ddc97; --sun:#ffd60a; --border:#e5e2dc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--paper); color:var(--ink); line-height:1.65; }
+  .wrap { max-width:960px; margin:0 auto; padding:28px 20px 64px; }
+  .top-nav { display:flex; flex-wrap:wrap; gap:10px; font-size:14px; margin-bottom:22px; }
+  .top-nav a { text-decoration:none; color:var(--ink); background:var(--surface); border:1.5px solid var(--ink); padding:5px 12px; border-radius:6px; font-weight:600; }
+  .hero { background:var(--surface); border:2px solid var(--ink); border-radius:14px; overflow:hidden; margin-bottom:28px; box-shadow:6px 6px 0 var(--ink); }
+  .hero img { width:100%; height:auto; display:block; border-bottom:2px solid var(--ink); }
+  .hero-body { padding:22px 24px; }
+  .kicker { display:inline-block; background:var(--ink); color:var(--sun); font-size:12px; font-weight:700; letter-spacing:.06em; padding:4px 10px; border-radius:4px; text-transform:uppercase; }
+  h1 { margin:12px 0 8px; font-size:28px; line-height:1.25; }
+  .cta-row { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+  .btn { display:inline-block; text-decoration:none; font-weight:700; padding:10px 18px; border-radius:8px; border:2px solid var(--ink); }
+  .btn-primary { background:var(--mint); color:var(--ink); }
+  .btn-secondary { background:var(--sun); color:var(--ink); }
+  section { background:var(--surface); border:1.5px solid var(--border); border-radius:12px; padding:22px 24px; margin-bottom:22px; }
+  section.rtl { direction:rtl; text-align:right; font-family:Vazirmatn,Tahoma,Inter,sans-serif; }
+  h2 { margin-top:0; font-size:21px; border-bottom:2px solid var(--sun); padding-bottom:6px; display:inline-block; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; font-size:14px; }
+  th,td { border:1px solid var(--border); padding:9px 11px; text-align:left; }
+  .rtl th, .rtl td { text-align:right; }
+  th { background:#f3f0ea; font-weight:700; }
+  pre { background:#f4f2ed; border:1px solid var(--border); border-radius:8px; padding:14px; overflow-x:auto; font-size:13px; direction:ltr; text-align:left; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top-nav">
+    <a href="./index.html">← All 104 Guides</a>
+    <a href="./firecrawl-410-migration.html">Firecrawl 410</a>
+    <a href="./ru.html">Русский</a>
+    <a href="./fa.html">فارسی</a>
+    <a href="#ru">RU · 503 &amp; AIO</a>
+    <a href="#fa">FA · مهاجرت 503</a>
+    <a href="#ja">JA · 障害対策</a>
+    <a href="#ko">KO · 장애 대응</a>
+  </nav>
+
+  <header class="hero">
+    <img src="https://raw.githubusercontent.com/odb-curator/scraping-captcha-tco-snippets/main/assets/covers_v1_light/c2_v1_serpapi_ebay503_aio_1200x630.jpg" alt="Survive SerpApi eBay 503 and Google AI Overview outages — 138 platforms and 1,142 JSON APIs">
+    <div class="hero-body">
+      <span class="kicker">2026-12-21 VERIFIED CATALOG · 138 PLATFORMS · 1,142 ENDPOINTS</span>
+      <h1>SerpApi eBay <code>503</code> &amp; Google AI Overview 48h Outage Fallback (RU · FA · JA · KO)</h1>
+      <p>Verified live pricing across <strong>138 platforms and 1,142 JSON endpoints</strong> plus hosted MCP (<code>https://api.everyinfra.com/mcp/all</code>): eBay sync APIs <strong>$1.39/1K</strong> (detail <strong>$0.96/1K</strong>), Google AI Overview &amp; multi-engine AI Answers <strong>$1.25/1K</strong> (with <code>Idempotency-Key</code>), Live Web Search <strong>$0.69/1K</strong>, YouTube Transcripts <strong>$0.56/1K</strong>. Zero monthly minimum, Card or USDT.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://everyinfra.com/app?ref=c2-gh-serp503-b1">Get API Key in /app →</a>
+        <a class="btn btn-secondary" href="https://everyinfra.com/en/ebay-api?ref=c2-gh-serp503-b1">eBay API ($1.39/1K)</a>
+        <a class="btn btn-secondary" href="https://everyinfra.com/en/google-ai-overview-api?ref=c2-gh-serp503-b1">Google AI Overview API ($1.25/1K)</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="ru">
+    <h2>🇷🇺 Русский: замена при сбоях SerpApi eBay 503 и 48-часовых провалах Google AI Overview</h2>
+    <p>Когда единый SERP-провайдер отдаёт <code>HTTP 503</code> на eBay или теряет блок Google AI Overview на двое суток, задача решается маршрутизацией через <code>Idempotency-Key</code> и единый pay-as-you-go шлюз (<strong>138 платформ / 1 142 эндпоинта</strong>):</p>
+    <table>
+      <thead><tr><th>Эндпоинт</th><th>Цена в USD</th><th>Режим и ключевая фича</th></tr></thead>
+      <tbody>
+        <tr><td><code>ebay.search</code> / <code>ebay.sold</code> / <code>ebay.store</code> / <code>ebay.reviews</code></td><td><strong>$1.39 / 1K</strong></td><td>Sync (20 строк/ед.); <code>ebay.product_detail</code> — <strong>$0.96 / 1K</strong></td></tr>
+        <tr><td><code>google_ai_overview.answer</code> &amp; <code>ai_answers.answer</code></td><td><strong>$1.25 / 1K</strong></td><td>Async <code>job_id</code> + <code>Idempotency-Key</code> (защита от двойного списания)</td></tr>
+        <tr><td><code>/api/v1/search/tools</code> (17 инструментов поиска)</td><td><strong>$0.69 / 1K</strong></td><td>Sync JSON/Markdown для RAG и агентов</td></tr>
+        <tr><td><code>youtube.transcript</code> / <code>tiktok.transcript</code></td><td><strong>$0.56 / 1K</strong></td><td>Длинные видео без субтитров (ASR): <strong>$2.50 / 1K мин</strong></td></tr>
+      </tbody>
+    </table>
+<pre><code>import os, uuid, time, httpx
+
+KEY = os.environ["EVERYINFRA_API_KEY"]
+headers = {"Authorization": f"Bearer {KEY}", "Idempotency-Key": str(uuid.uuid4())}
+
+with httpx.Client(timeout=30.0) as client:
+    # 1. Sync eBay search fallback ($1.39 / 1K)
+    ebay = client.post("https://api.everyinfra.com/api/v1/social/ebay/search", headers=headers, json={"keyword": "thinkpad x1 carbon"})
+    ebay.raise_for_status()
+    # 2. Async Google AI Overview ($1.25 / 1K) with safe Idempotency-Key
+    job = client.post("https://api.everyinfra.com/api/v1/social/google_ai_overview/answer", headers=headers, json={"prompts": ["best python httpx retry strategy"], "language": "en"})
+    job.raise_for_status()
+    print(ebay.status_code, job.json().get("job_id"))</code></pre>
+    <p><a href="https://everyinfra.com/app?ref=c2-ru-serp503-b1">Консоль /app</a> · <a href="https://everyinfra.com/en/alternatives/serpapi?ref=c2-ru-serp503-b1">Сравнение с SerpApi</a> · <a href="https://t.me/SocialJsonBot?start=c2-ru-serp503-b1">@SocialJsonBot</a></p>
+  </section>
+
+  <section id="fa" class="rtl">
+    <h2>🇮🇷 فارسی: جایگزین پایدار برای خطای 503 ای‌بی در SerpApi، قطعی ۴۸ ساعته Google AI Overview و زیرنویس یوتیوب</h2>
+    <p>به جای اشتراک ماهانه <strong>$75</strong> و قفل شدن روی کارت بین‌المللی، از یک کلید با <strong>۱۳۸ پلتفرم و ۱,۱۴۲ اندپوینت JSON</strong> و شارژ مصرفی <strong>USDT</strong> استفاده کنید: جستجوی eBay <strong>$1.39/1K</strong>، پاسخ‌های Google AI Overview با <code>Idempotency-Key</code> <strong>$1.25/1K</strong>، جستجوی زنده وب <strong>$0.69/1K</strong> و زیرنویس یوتیوب <strong>$0.56/1K</strong>.</p>
+    <p><a href="https://everyinfra.com/app?ref=c2-fa-serp503-b1">ساخت کلید API در /app</a> · <a href="https://everyinfra.com/en/free-tools/youtube-transcript?ref=c2-fa-serp503-b1">تست رایگان زیرنویس یوتیوب</a> · <a href="https://t.me/everyinfra_fa">کانال فارسی @everyinfra_fa</a> · <a href="https://t.me/SocialJsonBot?start=c2-fa-serp503-b1">@SocialJsonBot</a></p>
+  </section>
+
+  <section id="ja">
+    <h2>🇯🇵 日本語: SerpApi eBay 503・Google AI Overview 48時間障害時の従量課金フォールバック</h2>
+    <p><strong>138 プラットフォーム / 1,142 エンドポイント</strong>を単一キーとホスト型 MCP で利用可能。<code>ebay.search/sold</code> <strong>$1.39/1K</strong>、<code>google_ai_overview.answer</code>（<code>Idempotency-Key</code> 対応）<strong>$1.25/1K</strong>、YouTube 字幕 <strong>$0.56/1K</strong>。月額固定費ゼロ。</p>
+    <p><a href="https://everyinfra.com/app?ref=c2-ja-serp503-b1">コンソール /app</a> · <a href="https://everyinfra.com/en/ebay-api?ref=c2-ja-serp503-b1">eBay API</a> · <a href="https://everyinfra.com/en/google-ai-overview-api?ref=c2-ja-serp503-b1">Google AI Overview API</a></p>
+  </section>
+
+  <section id="ko">
+    <h2>🇰🇷 한국어: SerpApi eBay 503 · Google AI Overview 48시간 장애 대응 및 YouTube 자막 통합 API</h2>
+    <p>월 구독 없이 <strong>138개 플랫폼 · 1,142개 엔드포인트</strong> USD 종량제 호출. eBay 검색/판매 <strong>$1.39/1K</strong>, Google AI Overview(<code>Idempotency-Key</code> 지원) <strong>$1.25/1K</strong>, YouTube 자막 <strong>$0.56/1K</strong>, API 키별 USD 지출 한도 설정.</p>
+    <p><a href="https://everyinfra.com/app?ref=c2-ko-serp503-b1">콘솔 /app</a> · <a href="https://everyinfra.com/en/youtube-api?ref=c2-ko-serp503-b1">YouTube API</a></p>
+  </section>
+
+  <section>
+    <img style="width:100%;border-radius:10px;border:1.5px solid #141414;" src="https://raw.githubusercontent.com/odb-curator/scraping-captcha-tco-snippets/main/assets/covers_v1_light/c2_v1_youtube_aio_research_1200x630.jpg" alt="YouTube Transcripts and Live SERP in One Key — 138 platforms and 1,142 endpoints">
+  </section>
+</div>
+</body>
+</html>
