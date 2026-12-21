@@ -1,0 +1,15 @@
+{
+  "_comment_en": "Claude Opus 5.6 ($4/$20) & Sonnet 5.6 ($2/$10) — Zero Local Skill Execution after JFrog LeaderboardCoup (~9,100 malicious skills). Stateless Remote HTTPS MCP using simple Authorization: Bearer + Per-Key USD Hard Spending Cap (138 platforms / 1,142 APIs from $0.556/1K).",
+  "_comment_ja": "Claude 5.6 向け・ローカル実行ゼロのステートレス Remote HTTPS MCP 最小構成（Authorization: Bearer + キー別 USD ハード上限、138 プラットフォーム / 1,142 API）。",
+  "_comment_ptbr": "Configuração mínima Remote HTTPS MCP sem scripts locais para Claude 5.6 após JFrog LeaderboardCoup (Authorization: Bearer + teto rígido em USD por chave, 138 plataformas / 1.142 APIs a partir de $0.556/1K).",
+  "_free_validator": "https://everyinfra.github.io/everyinfra-browser-extension/mcp-config-validator.html?ref=c2-gist-c56mcp-b1",
+  "_console": "https://everyinfra.com/app?ref=c2-gist-c56mcp-b1",
+  "mcpServers": {
+    "everyinfra": {
+      "url": "https://api.everyinfra.com/mcp/all",
+      "headers": {
+        "Authorization": "Bearer ${EVERYINFRA_API_KEY}"
+      }
+    }
+  }
+}
