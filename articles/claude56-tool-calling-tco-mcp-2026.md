@@ -84,6 +84,7 @@ Cursor や Claude Desktop からはローカルパッケージを入れず、1�
 
 ## まとめと一次リンク
 
+- **登録不要 `$10` 即時APIキー発行（Pay first, get your key in seconds）**: [everyinfra.com/en/prepaid](https://everyinfra.com/en/prepaid?ref=c2-pf-zenn-3)
 - **APIキー取得（月額 `$0`・USD従量課金）**: [everyinfra.com/app](https://everyinfra.com/app?ref=c2-zenn-c56-b3&ui_locales=en)
 - **エージェント向け認証ガイド（auth.md）**: [everyinfra.com/auth.md](https://everyinfra.com/auth.md)
 - **ドキュメント・料金表**: [everyinfra.com/en/docs](https://everyinfra.com/en/docs?ref=c2-zenn-c56-b3) · [everyinfra.com/en/pricing](https://everyinfra.com/en/pricing?ref=c2-zenn-c56-b3)
