@@ -4,6 +4,7 @@
 
 Lightweight, copy-paste Python utilities and real-world USD TCO benchmarks for developers building data pipelines, Telegram bots, and AI RAG / MCP workflows across **156 platforms, 1,595 capabilities, and 11 categories (including `Jobs & hiring` and `Business & government`)** plus **17 AI Search tools (`/api/v1/search`)** and **94 Search & SEO capabilities (`/market/search-seo`)** — `$0/mo` subscription, USD pay-as-you-go (card or USDT, no KYC), Per-Key USD Hard Cap, and **Failed synchronous calls are not charged**.
 
+- **⚡ No Signup Required — Pay `$10` (Local RU Cards / USDT / Card) & Get API Key in Seconds** → **[RU /ru/prepaid](https://everyinfra.com/ru/prepaid?ref=c2-pf-gh-snip-ru)** · **[EN /en/prepaid](https://everyinfra.com/en/prepaid?ref=c2-pf-gh-snip-en)** · **[auth.md](https://everyinfra.com/auth.md)**
 - **Get an API key (`$0/mo`, Pay-as-you-go USD)** → **[everyinfra.com/app](https://everyinfra.com/app?ref=c2-gh-snippets-b1&ui_locales=en)**
 - **Self-describing Agent / CLI Auth Guide** → **[everyinfra.com/auth.md](https://everyinfra.com/auth.md)**
 - **Remote HTTPS MCP Endpoint (Zero Local Skill Install)** → `https://api.everyinfra.com/mcp/all`
