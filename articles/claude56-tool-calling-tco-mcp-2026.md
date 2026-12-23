@@ -12,7 +12,7 @@ published: false
 
 ## 1. エージェント時代のデータ取得で起きる3つのTCO破綻
 
-1. **ツール分散による月額固定費の重複**：X/Twitter、YouTube字幕、SERP、EC（Amazon / 1688 `alibaba1688` / Pinduoduo）、求人（Indeed / Glassdoor / Eventbrite）を別々に契約すると、アイドル月でも数百ドルの固定費が発生する。
+1. **ツール分散による月額固定費の重複**：X/Twitter、YouTube字幕、SERP、EC（Amazon / 1688 `alibaba1688` / Pinduoduo）、求人（Indeed / Glassdoor / Eventbrite）、企業データ（Business & government）を別々に契約すると、アイドル月でも数百ドルの固定費が発生する。
 2. **失敗リクエスト課金と無限リトライ**：404/429/500を返す不安定なスクレイパに自律エージェントが10回連続でリトライし、エラー分まで課金される。
 3. **認証・APIキー管理の複雑化**：ローカルに危険なサードパーティSkillを大量導入すると、`.env` 漏洩リスクが高まる。
 
@@ -76,6 +76,7 @@ Cursor や Claude Desktop からはローカルパッケージを入れず、1�
 | **SNS / 動画字幕取得** | `youtube.transcript`, `tiktok.transcript`, `douyin.transcript`, `linkedin.transcript` | `$0.56 / 1K` |
 | **17 AI検索・ページ読取** | `POST /api/v1/search` (`web`, `read`, `crawl`, `news`) | `$0.69 / 1K` |
 | **求人・イベント・レビュー** | `indeed.*`, `eventbrite.*`, `trustpilot.*`, `google_maps_reviews` | `$0.56`〜`$1.39 / 1K` |
+| **企業・公開データ** | `Business & government`（6プラットフォーム / 92エンドポイント） | `$0.79 / 1K`〜 |
 | **越境EC・1688仕入れ** | `alibaba1688.search` (`$2.78`), `alibaba1688.product_detail` (`$2.44`) | `$2.44`〜`$2.78 / 1K` |
 | **長尺音声ASRフォールバック** | 字幕無し動画の分単位文字起こし | `$2.50 / 1,000 min` |
 
@@ -84,8 +85,7 @@ Cursor や Claude Desktop からはローカルパッケージを入れず、1�
 
 ## まとめと一次リンク
 
-- **登録不要 `$10` 即時APIキー発行（Pay first, get your key in seconds）**: [everyinfra.com/en/prepaid](https://everyinfra.com/en/prepaid?ref=c2-pf-zenn-3)
-- **APIキー取得（月額 `$0`・USD従量課金）**: [everyinfra.com/app](https://everyinfra.com/app?ref=c2-zenn-c56-b3&ui_locales=en)
+- **登録不要・`$10` から即時APIキー発行（支払ってすぐキー取得）**: [everyinfra.com/ja/prepaid](https://everyinfra.com/ja/prepaid?ref=c2-pf-zenn-3)
+- **アカウント作成・キー管理（月額 `$0`・USD従量課金）**: [everyinfra.com/app](https://everyinfra.com/app?ref=c2-zenn-c56-b3&ui_locales=en)
 - **エージェント向け認証ガイド（auth.md）**: [everyinfra.com/auth.md](https://everyinfra.com/auth.md)
-- **ドキュメント・料金表**: [everyinfra.com/en/docs](https://everyinfra.com/en/docs?ref=c2-zenn-c56-b3) · [everyinfra.com/en/pricing](https://everyinfra.com/en/pricing?ref=c2-zenn-c56-b3)
-- **ソースコード・ベンチマーク一覧**: [odb-curator/scraping-captcha-tco-snippets](https://github.com/odb-curator/scraping-captcha-tco-snippets)
+- **日本語ドキュメント・料金表**: [everyinfra.com/ja/docs](https://everyinfra.com/ja/docs?ref=c2-zenn-c56-b3) · [everyinfra.com/ja/pricing](https://everyinfra.com/ja/pricing?ref=c2-zenn-c56-b3)
