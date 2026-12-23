@@ -1,5 +1,5 @@
 ---
-title: "Claude Opus/Sonnet 5.6時代のツール呼び出し2〜3倍増に備える：145プラットフォーム統一REST/MCPとPer-Key USD上限設計"
+title: "Claude Opus/Sonnet 5.6時代のツール呼び出し2〜3倍増に備える：156プラットフォーム統一REST/MCPとPer-Key USD上限設計"
 emoji: "🧮"
 type: "tech"
 topics: ["mcp", "claude", "python", "api", "llm"]
@@ -8,7 +8,7 @@ published: false
 
 2026年後半の推論強化モデル（Claude 5.6世代の自律ツール呼び出しループ）では、1タスクあたりの外部データ取得・検索呼び出し回数が従来の **2〜3倍** に跳ね上がるケースが一般的になっています。月額固定サブスクを複数契約しているチームほど「1社あたりの超過課金」と「429/410リトライ暴走」でTCOが急膨張します。
 
-本記事では、Pythonの非同期アダプタと **145プラットフォーム・1,274エンドポイント・10カテゴリ（新設 `Jobs & hiring` を含む）・17 AI検索ツール（`/api/v1/search`）・94 Search & SEO機能（`/market/search-seo`）** を1つのBearerキーに集約し、**Per-Key USD Hard Cap（キー別USD上限）** でエージェントの暴走課金を物理的に防ぐ実装パターンをまとめます。
+本記事では、Pythonの非同期アダプタと **156プラットフォーム・1,595エンドポイント・11カテゴリ（新設 `Jobs & hiring`・`Business & government` を含む）・17 AI検索ツール（`/api/v1/search`）・94 Search & SEO機能（`/market/search-seo`）** を1つのBearerキーに集約し、**Per-Key USD Hard Cap（キー別USD上限）** でエージェントの暴走課金を物理的に防ぐ実装パターンをまとめます。
 
 ## 1. エージェント時代のデータ取得で起きる3つのTCO破綻
 
