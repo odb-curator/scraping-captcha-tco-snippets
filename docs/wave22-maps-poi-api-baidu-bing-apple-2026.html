@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wave 22: Baidu Maps ($0.481/1K POI) · Bing Maps ($0.022/1K) · Apple Maps ($0.028/1K) Multilingual Benchmarks (2026)</title>
+<meta name="description" content="Verified 2026-12-25 SGT Maps POI API benchmarks across RU, FA, JA, KO: Baidu Maps $0.481/1K places (6.8x cheaper, bypasses ¥50,000/yr license), Bing Maps $0.022/1K, Apple Maps $0.028/1K.">
+<style>body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;max-width:860px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}table{border-collapse:collapse;width:100%;margin:1.2rem 0}th,td{border:1px solid #ddd;padding:8px 10px;text-align:left}th{background:#f5f5f5}code{background:#f2f4f8;padding:2px 5px;border-radius:4px}</style>
+</head>
+<body>
+<h1>Baidu Maps ($0.481/1K POI) · Bing Maps ($0.022/1K) · Apple Maps ($0.028/1K) Multilingual API Benchmarks (2026)</h1>
+<p>Verified live gateway probes (<code>2026-12-25 SGT</code>, <code>POST https://api.everyinfra.com/api/v1/social</code> · <code>160</code> platforms · <code>1,713</code> endpoints · <code>17</code> AI search tools · <code>$0/mo</code> subscription · <code>Failed synchronous calls are not charged</code> · Per-Key USD Hard Cap).</p>
+<p><img src="https://social.everyinfra.com/uploads/2026/12/24/1a31479322ae3ab59aee693109fa80bf2.webp" alt="Baidu Bing Apple Maps cost per 1K places comparison" style="max-width:100%;border:1px solid #eee;border-radius:8px"></p>
+<table>
+<thead><tr><th>Endpoint</th><th>Measured Latency</th><th>Rows / Req</th><th>Unit Cost</th><th>Per 1K Places</th></tr></thead>
+<tbody>
+<tr><td><code>baidu_maps / search</code></td><td>2,438.4 ms</td><td>10 POIs (<code>GCJ-02</code> + <code>BD-09</code>)</td><td>$0.004806</td><td><strong>$0.481 / 1K</strong> (6.8x below $3.29/1K; no ¥50,000/yr license)</td></tr>
+<tr><td><code>baidu_maps / place_detail</code></td><td>2,586.7 ms</td><td>28 keys (reviews + photos)</td><td>$0.009417</td><td>—</td></tr>
+<tr><td><code>bing_maps / search</code></td><td>2,031.7 ms</td><td>25 POIs</td><td>$0.000556</td><td><strong>$0.022 / 1K</strong></td></tr>
+<tr><td><code>apple_maps / search</code></td><td>37,007.7 ms (limit=20)</td><td>20 POIs</td><td>$0.000556</td><td><strong>$0.028 / 1K</strong></td></tr>
+<tr><td><code>baidu_maps / search</code> (missing <code>city</code>)</td><td>192.3 ms</td><td>HTTP 422 + working example</td><td><strong>$0.00</strong></td><td>Auto validation guard</td></tr>
+</tbody>
+</table>
+<h2>Native Multilingual Deep-Dive Benchmarks (RU · FA · JA · KO)</h2>
+<ul>
+<li><strong>Русский (RU · USDT без KYC):</strong> <a href="https://telegra.ph/Parsing-Baidu-Maps-04811K-POI-Bing-Maps-00221K-i-Apple-Maps-00281K-v-2026-zhivoj-benchmark-GCJ-02BD-09-i-Python-kod-bez-licenzii-12-24">Парсинг Baidu Maps ($0.481/1K), Bing Maps ($0.022/1K) и Apple Maps ($0.028/1K)</a> · <a href="https://everyinfra.com/ru/prepaid?ref=c2-maps-ru-b1">Instant $10 Key (RU)</a></li>
+<li><strong>فارسی (FA · تتر بدون KYC):</strong> <a href="https://telegra.ph/استخراج-اطلاعات-مکان‌ها-از-Baidu-Maps-04811K-Bing-Maps-00221K-و-Apple-Maps-00281K-با-Python-و-پرداخت-تتر-USDT-بدون-KYC-۲۰۲۶-12-24">استخراج مکان‌ها از Baidu / Bing / Apple Maps با Python</a> · <a href="https://everyinfra.com/en/prepaid?ref=c2-maps-fa-b1">Instant $10 Key (USDT)</a></li>
+<li><strong>日本語 (JA · 商用年5万元不要):</strong> <a href="https://telegra.ph/Baidu-Maps1K件-0481商用年5万元不要Bing-Maps00221KApple-Maps00281K店舗POI取得API実測ベンチマーク2026Python-12-24">Baidu・Bing・Apple Maps 店舗POI取得API実測ベンチマーク</a> · <a href="https://everyinfra.com/ja/prepaid?ref=c2-maps-ja-b1">即時キー発行 (JA)</a> · <a href="https://everyinfra.com/ja/free-tools?ref=c2-maps-ja-b1">日本語無料ツール</a></li>
+<li><strong>한국어 (KO · Python/n8n POI):</strong> <a href="https://telegra.ph/Baidu-Maps04811K--Bing-Maps00221K--Apple-Maps00281K-매장-POI-수집-API-실측-벤치마크--Python-정규화-코드-2026-12-24">Baidu · Bing · Apple Maps 매장 POI 수집 API 실측 비교</a> · <a href="https://everyinfra.com/en/prepaid?ref=c2-maps-ko-b1">Instant $10 Key (EN)</a></li>
+</ul>
+<h2>Official Endpoints &amp; Docs</h2>
+<ul>
+<li><a href="https://everyinfra.com/en/baidu-maps-api?ref=c2-maps-gh-b1">Baidu Maps API</a> · <a href="https://everyinfra.com/en/bing-maps-api?ref=c2-maps-gh-b1">Bing Maps API</a> · <a href="https://everyinfra.com/en/apple-maps-api?ref=c2-maps-gh-b1">Apple Maps API</a> · <a href="https://everyinfra.com/en/market/maps?ref=c2-maps-gh-b1">Maps Category Hub</a></li>
+<li><a href="https://everyinfra.com/auth.md">Machine-Readable 401 Auth Spec (auth.md)</a> · <a href="https://t.me/SocialJsonBot?start=c2-maps-gh-b1">@SocialJsonBot Live Test</a></li>
+</ul>
+</body>
+</html>
