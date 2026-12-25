@@ -29,7 +29,7 @@ published: true
 | コスト透明性 | ダウンロード量・実行回数が分散し測定困難 | 1K リクエスト単位で明示的な課金、USD ハードキャップで予算確保 |
 
 ## EveryInfra のアプローチ  
-EveryInfra は **145 プラットフォーム / 1,274 機能（`/api/v1/search` の 17 AI 検索ツール＋`/market/search-seo` の 94 Search & SEO 機能）** を単一エンドポイント `https://api.everyinfra.com/mcp/all` で提供する。認証はシンプルな `Authorization: Bearer` ヘッダーだけで済み、各 API キーに対して **USD ハード上限** を設定できるため、予算超過を防げる。ローカルにバイナリを配置する必要がなく、Pay‑as‑you‑go でカードまたは USDT による従量課金が可能だ。
+EveryInfra は **145 プラットフォーム / 1,274 機能（`/api/v1/search` の 17 AI 検索ツール＋`/market/search-seo` の 69 SEO / GEO 機能）** を単一エンドポイント `https://api.everyinfra.com/mcp/all` で提供する。認証はシンプルな `Authorization: Bearer` ヘッダーだけで済み、各 API キーに対して **USD ハード上限** を設定できるため、予算超過を防げる。ローカルにバイナリを配置する必要がなく、Pay‑as‑you‑go でカードまたは USDT による従量課金が可能だ。
 
 ### concrete `mcp.json` 例  
 
